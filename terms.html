@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — Freepin</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{--green:#00d97e;--green-l:#e6fff4;--green-d:#00a860;--ink:#0d0d0d;--ink2:#555;--bg:#f7f6f2;--white:#ffffff;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.5rem;background:rgba(247,246,242,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1.5px solid rgba(13,13,13,.07);}
+    .nav-logo{font-size:1.3rem;font-weight:900;letter-spacing:-.04em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.4rem;}
+    .nav-logo img{width:36px;height:36px;border-radius:10px;object-fit:contain;background:var(--green);padding:3px;}
+    .nav-links{display:flex;align-items:center;gap:1.5rem;list-style:none;}
+    .nav-links a{color:var(--ink2);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s;}
+    .nav-links a:hover{color:var(--ink);}
+    .nav-links a.active{color:var(--ink);font-weight:700;}
+    .nav-legal{padding:.3rem .85rem;border:1.5px solid rgba(13,13,13,.18);border-radius:100px;font-size:.8rem!important;}
+    .nav-legal:hover{border-color:var(--ink)!important;background:rgba(13,13,13,.05);}
+    .nav-legal.active{background:var(--ink)!important;color:var(--white)!important;border-color:var(--ink)!important;}
+    .nav-cta{padding:.55rem 1.2rem;background:var(--ink);color:var(--white);border-radius:100px;font-size:.875rem;font-weight:700;text-decoration:none;transition:background .2s;}
+    .nav-cta:hover{background:#333;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;transition:all .3s ease;}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:var(--green);flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transform:translateX(100%);transition:transform .45s cubic-bezier(.76,0,.24,1);}
+    .mobile-menu.open{transform:translateX(0);}
+    .mobile-menu a{font-size:2.5rem;font-weight:900;color:var(--ink);text-decoration:none;letter-spacing:-.04em;}
+    .mobile-menu a:hover{opacity:.6;}
+    .mobile-menu .mob-cta{margin-top:.5rem;padding:1rem 2.5rem;background:var(--ink);color:var(--white);border-radius:100px;font-size:1rem;font-weight:800;}
+    @media(max-width:767px){.nav-links,nav>.nav-cta{display:none;}.hamburger{display:flex;}.mobile-menu{display:flex;}}
+
+    .page{min-height:100svh;padding:8rem 1.5rem 6rem;background:var(--bg);}
+    .wrap{max-width:720px;margin:0 auto;}
+    .tag{display:inline-block;padding:.35rem .9rem;background:var(--green-l);color:var(--green-d);border-radius:100px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.25rem;}
+    h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:900;letter-spacing:-.05em;line-height:.95;color:var(--ink);margin-bottom:.75rem;}
+    .meta{font-size:.8rem;color:var(--ink2);margin-bottom:3rem;padding-bottom:2rem;border-bottom:1.5px solid rgba(13,13,13,.08);}
+    .meta a{color:var(--green-d);}
+    h2{font-size:.8rem;font-weight:800;color:var(--green-d);margin:2.5rem 0 .6rem;text-transform:uppercase;letter-spacing:.1em;}
+    p{font-size:.925rem;color:var(--ink2);line-height:1.85;margin-bottom:.75rem;}
+    ul{list-style:none;margin:.5rem 0 1rem;}
+    ul li{font-size:.925rem;color:var(--ink2);line-height:1.85;padding-left:1.4rem;position:relative;margin-bottom:.2rem;}
+    ul li::before{content:'→';position:absolute;left:0;color:var(--green-d);font-weight:700;}
+    a{color:var(--green-d);}
+    strong{color:var(--ink);}
+
+    footer{background:var(--ink);padding:3rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;}
+    .footer-logo{font-size:1.1rem;font-weight:900;color:var(--white);letter-spacing:-.04em;display:flex;align-items:center;gap:.5rem;}
+    .footer-logo img{width:28px;height:28px;border-radius:8px;object-fit:contain;background:var(--green);padding:2px;}
+    .footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;list-style:none;}
+    .footer-links a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;font-weight:500;transition:color .2s;}
+    .footer-links a:hover{color:var(--white);}
+    .footer-copy{width:100%;font-size:.75rem;color:rgba(255,255,255,.25);margin-top:.25rem;}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.jpg" alt="Freepin">
+    <span>Freepin</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#how">How it works</a></li>
+    <li><a href="index.html#download">Download</a></li>
+    <li><a href="privacy.html" class="nav-legal">Privacy</a></li>
+    <li><a href="terms.html" class="nav-legal active">Terms</a></li>
+  </ul>
+  <a href="index.html#download" class="nav-cta">Get the App</a>
+  <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mob">
+  <a href="index.html">Home</a>
+  <a href="index.html#how">How it works</a>
+  <a href="index.html#download">Download</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Use</a>
+  <a href="index.html#download" class="mob-cta">Get the App →</a>
+</div>
+
+<div class="page">
+  <div class="wrap">
+    <div class="tag">Legal</div>
+    <h1>Terms<br>of Use</h1>
+    <p class="meta">Last updated: August 2026 &nbsp;·&nbsp; Operator: chmays.app &nbsp;·&nbsp; <a href="mailto:support@chmays.app">support@chmays.app</a></p>
+
+    <h2>1. Acceptance of Terms</h2>
+    <p>By downloading, installing or using Freepin, you agree to be bound by these Terms. If you do not accept these Terms, do not use the app. These Terms constitute a binding agreement between you and chmays.app.</p>
+
+    <h2>2. Purpose of the Service</h2>
+    <p>Freepin is a free platform enabling private individuals to give away items to others nearby. Freepin is intended solely for the free transfer of personal property between private individuals. <strong>Selling items for payment is strictly prohibited.</strong></p>
+
+    <h2>3. User Obligations</h2>
+    <p>You agree to:</p>
+    <ul>
+      <li>Only create listings for items you legally own and are entitled to give away</li>
+      <li>Upload truthful and accurate descriptions and photos</li>
+      <li>Not create false, misleading or duplicate listings</li>
+      <li>Remove listings immediately once an item has been given away</li>
+      <li>Behave respectfully and politely towards all users</li>
+      <li>Not harass, threaten or discriminate against other users</li>
+      <li>Honour arrangements made with other users</li>
+      <li>Show up for agreed pickups or give timely notice if unable to</li>
+      <li>Keep your login credentials confidential</li>
+      <li>Only create one account per person</li>
+    </ul>
+
+    <h2>4. Prohibited Use</h2>
+    <p>It is strictly prohibited to use Freepin to:</p>
+    <ul>
+      <li>Sell items for payment — Freepin is for free transfers only</li>
+      <li>List illegal items including weapons, drugs, stolen goods or counterfeit products</li>
+      <li>List hazardous materials including chemicals, explosives or substances requiring special handling</li>
+      <li>Post offensive, racist, hateful, pornographic or violent content</li>
+      <li>Send spam, chain letters, commercial advertising or unsolicited promotions</li>
+      <li>Engage in fraud, phishing or attempts to obtain other users' personal information</li>
+      <li>Use bots, scrapers or automated systems</li>
+      <li>Interfere with or damage the platform's operation</li>
+      <li>Create false identities or impersonate others</li>
+    </ul>
+    <p>Violations may result in immediate permanent suspension of your account.</p>
+
+    <h2>5. Content and Intellectual Property</h2>
+    <p>You retain all rights to photos and text you upload. You grant chmays.app a non-exclusive, royalty-free licence to display your content on the platform for the purpose of operating the service.</p>
+    <p>The app, its design, logo and code are protected by copyright and belong to chmays.app. You may not copy, modify, distribute or create derivative works from Freepin's materials.</p>
+    <p>Content reported by 3 or more users may be automatically hidden. We reserve the right to remove content that violates these Terms without prior notice.</p>
+
+    <h2>6. Disclaimer and Limitation of Liability</h2>
+    <p>Freepin is solely an intermediary platform. We are not a party to agreements between users and are not responsible for:</p>
+    <ul>
+      <li>The quality, safety or legality of exchanged items</li>
+      <li>The accuracy of users' information or identity</li>
+      <li>Fulfilment of agreements between users</li>
+      <li>Loss, damage or personal injury arising from item pickups</li>
+    </ul>
+    <p>To the fullest extent permitted by law, chmays.app shall not be liable for indirect, consequential, incidental, special or punitive damages arising from the use of Freepin.</p>
+
+    <h2>7. Safety During Pickup</h2>
+    <p>We strongly recommend:</p>
+    <ul>
+      <li>Meeting in public places during daytime hours</li>
+      <li>Bringing a friend or family member</li>
+      <li>Letting someone know where you are going</li>
+      <li>Trusting your instincts — decline a pickup if you feel unsafe</li>
+    </ul>
+    <p>Freepin is not responsible for incidents occurring during item pickups.</p>
+
+    <h2>8. Account Termination</h2>
+    <p>You may delete your account at any time via Profile → Delete account or by contacting <a href="mailto:support@chmays.app">support@chmays.app</a>.</p>
+    <p>We reserve the right to suspend or delete accounts that violate these Terms, have been inactive for more than 12 months, or are involved in fraudulent activity.</p>
+    <p>Upon termination, your personal data will be deleted in accordance with our <a href="privacy.html">Privacy Policy</a>.</p>
+
+    <h2>9. Changes to Terms</h2>
+    <p>We may amend these Terms with 14 days' notice via push notification or in-app message. Continued use of Freepin after the effective date constitutes acceptance of the amended Terms.</p>
+
+    <h2>10. Governing Law and Disputes</h2>
+    <p>These Terms are governed by Danish law. Disputes shall first be sought resolved amicably. If agreement cannot be reached, disputes shall be settled by the Danish courts.</p>
+
+    <h2>11. Contact</h2>
+    <p>chmays.app &nbsp;·&nbsp; <a href="mailto:support@chmays.app">support@chmays.app</a><br>We respond to enquiries within 5 business days.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo"><img src="logo.jpg" alt=""><span>Freepin</span></div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#download">Download</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="terms.html">Terms of Use</a></li>
+    <li><a href="mailto:support@chmays.app">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Freepin · chmays.app · Made in Denmark 🇩🇰</p>
+</footer>
+
+<script>
+  const ham = document.getElementById('ham'), mob = document.getElementById('mob');
+  let open = false;
+  const toggle = v => { open=v; ham.classList.toggle('open',v); mob.classList.toggle('open',v); document.body.style.overflow=v?'hidden':''; };
+  ham.addEventListener('click', () => toggle(!open));
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+</script>
+</body>
+</html>

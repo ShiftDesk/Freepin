@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freepin — Free Items Near You</title>
+  <meta name="description" content="Give away items you no longer need. Find free things nearby. Freepin connects people in Denmark." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green:#00d97e; --green-l:#e6fff4; --green-d:#00a860;
+      --yellow:#ffe44d; --ink:#0d0d0d; --ink2:#555;
+      --bg:#f7f6f2; --white:#ffffff; --r:24px;
+    }
+    html { scroll-behavior: smooth; }
+    body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+    /* Splash */
+    #splash { position:fixed;inset:0;z-index:200;background:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease,transform .6s cubic-bezier(.76,0,.24,1); }
+    #splash.out { opacity:0;transform:translateY(-100%);pointer-events:none; }
+    .splash-logo-wrap { display:flex;flex-direction:column;align-items:center;gap:1rem; }
+    .splash-img { width:100px;height:100px;border-radius:24px;object-fit:contain;background:rgba(255,255,255,0.3);padding:8px;animation:pinBounce .7s ease infinite alternate;box-shadow:0 20px 60px rgba(0,0,0,0.12); }
+    .splash-word { font-size:clamp(3.5rem,14vw,9rem);font-weight:900;color:var(--ink);letter-spacing:-.05em;line-height:1; }
+    .splash-tagline { font-size:.85rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(13,13,13,.5);margin-top:.75rem; }
+    .splash-bar { position:absolute;bottom:0;left:0;height:4px;background:var(--ink);width:0;transition:width 2s linear;border-radius:0 4px 4px 0; }
+    @keyframes pinBounce { to { transform:translateY(-12px); } }
+
+    /* Nav */
+    nav { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.5rem;background:rgba(247,246,242,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1.5px solid rgba(13,13,13,.07); }
+    .nav-logo { font-size:1.3rem;font-weight:900;letter-spacing:-.04em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.4rem; }
+    .nav-logo img { width:36px;height:36px;border-radius:10px;object-fit:contain;background:var(--green);padding:3px; }
+    .nav-links { display:flex;align-items:center;gap:1.5rem;list-style:none; }
+    .nav-links a { color:var(--ink2);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s; }
+    .nav-links a:hover { color:var(--ink); }
+    .nav-links a.active { color:var(--ink);font-weight:700; }
+    .nav-legal { padding:.3rem .85rem;border:1.5px solid rgba(13,13,13,.18);border-radius:100px;font-size:.8rem!important; }
+    .nav-legal:hover { border-color:var(--ink)!important;background:rgba(13,13,13,.05); }
+    .nav-cta { padding:.55rem 1.2rem;background:var(--ink);color:var(--white);border-radius:100px;font-size:.875rem;font-weight:700;text-decoration:none;transition:background .2s,transform .15s; }
+    .nav-cta:hover { background:#333;transform:scale(1.03); }
+    .hamburger { display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none; }
+    .hamburger span { display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;transition:all .3s ease; }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display:none;position:fixed;inset:0;z-index:99;background:var(--green);flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transform:translateX(100%);transition:transform .45s cubic-bezier(.76,0,.24,1); }
+    .mobile-menu.open { transform:translateX(0); }
+    .mobile-menu a { font-size:2.5rem;font-weight:900;color:var(--ink);text-decoration:none;letter-spacing:-.04em;transition:opacity .2s; }
+    .mobile-menu a:hover { opacity:.6; }
+    .mobile-menu .mob-cta { margin-top:.5rem;padding:1rem 2.5rem;background:var(--ink);color:var(--white);border-radius:100px;font-size:1rem;font-weight:800; }
+    @media(max-width:767px) { .nav-links,nav>.nav-cta{display:none;} .hamburger{display:flex;} .mobile-menu{display:flex;} }
+
+    /* Hero */
+    #hero { min-height:100svh;background:var(--green);display:grid;grid-template-rows:1fr auto;padding:6.5rem 1.5rem 2rem;position:relative;overflow:hidden; }
+    #hero::before { content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,.15);top:-100px;right:-100px;pointer-events:none; }
+    #hero::after  { content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(0,0,0,.06);bottom:80px;left:-80px;pointer-events:none; }
+    .hero-inner { position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;max-width:1100px;margin:0 auto;width:100%; }
+    .hero-eyebrow { display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,0,0,.1);padding:.4rem 1rem;border-radius:100px;font-size:.8rem;font-weight:700;color:var(--ink);letter-spacing:.05em;text-transform:uppercase;margin-bottom:1.5rem; }
+    .live-dot { width:7px;height:7px;border-radius:50%;background:var(--ink);animation:livePulse 1.5s ease infinite; }
+    @keyframes livePulse { 0%,100%{opacity:1}50%{opacity:.2} }
+    .hero-h1 { font-size:clamp(3.8rem,13vw,10rem);font-weight:900;letter-spacing:-.05em;line-height:.9;color:var(--ink);margin-bottom:2rem; }
+    .hero-h1 .hollow { -webkit-text-stroke:3px var(--ink);color:transparent; }
+    .hero-desc { font-size:clamp(1rem,2.5vw,1.2rem);color:rgba(13,13,13,.65);max-width:420px;line-height:1.6;margin-bottom:2.5rem;font-weight:500; }
+    .hero-actions { display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:3rem; }
+    .btn-dark { display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:var(--ink);color:var(--white);border-radius:100px;font-size:1rem;font-weight:800;text-decoration:none;transition:background .2s,transform .15s; }
+    .btn-dark:hover { background:#222;transform:scale(1.03); }
+    .btn-outline { display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:transparent;color:var(--ink);border:2px solid rgba(13,13,13,.3);border-radius:100px;font-size:1rem;font-weight:700;text-decoration:none;transition:border-color .2s,background .2s; }
+    .btn-outline:hover { border-color:var(--ink);background:rgba(0,0,0,.06); }
+    .hero-pills { display:flex;gap:.6rem;flex-wrap:wrap; }
+    .pill { padding:.45rem 1rem;background:rgba(255,255,255,.5);border:1.5px solid rgba(13,13,13,.1);border-radius:100px;font-size:.8rem;font-weight:700;color:var(--ink); }
+    .hero-float { position:absolute;right:2rem;bottom:3rem;background:var(--white);border-radius:20px;padding:1.25rem 1.5rem;box-shadow:0 20px 60px rgba(0,0,0,.15);max-width:220px;z-index:2; }
+    .float-label { font-size:.7rem;font-weight:700;color:var(--ink2);margin-bottom:.75rem;letter-spacing:.05em;text-transform:uppercase; }
+    .item-row { display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem; }
+    .item-row:last-child { margin-bottom:0; }
+    .item-thumb { width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0; }
+    .item-thumb.g{background:#e6fff4;} .item-thumb.y{background:#fff9e0;} .item-thumb.p{background:#f3ecff;}
+    .item-name { font-size:.8rem;font-weight:800;color:var(--ink); }
+    .item-loc  { font-size:.7rem;color:var(--ink2); }
+    .item-free { display:inline-block;padding:.25rem .65rem;background:var(--green-l);color:var(--green-d);border-radius:100px;font-size:.65rem;font-weight:800;margin-left:auto;white-space:nowrap; }
+    @media(max-width:767px) { .hero-float{display:none;} }
+
+    /* Marquee */
+    .marquee-wrap { background:var(--ink);overflow:hidden;padding:1.1rem 0; }
+    .marquee-track { display:flex;width:max-content;animation:marquee 22s linear infinite; }
+    @keyframes marquee { from{transform:translateX(0)}to{transform:translateX(-50%)} }
+    .marquee-item { display:inline-flex;align-items:center;gap:.6rem;padding:0 2.5rem;font-size:.875rem;font-weight:800;color:var(--white);white-space:nowrap;text-transform:uppercase;letter-spacing:.05em; }
+    .marquee-dot { color:var(--green);font-size:1.2rem; }
+
+    /* Sections */
+    .section { padding:6rem 1.5rem; }
+    .section-wrap { max-width:1100px;margin:0 auto; }
+    .section-tag { display:inline-block;padding:.35rem .9rem;background:var(--green-l);color:var(--green-d);border-radius:100px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.25rem; }
+    .section-tag.dark { background:rgba(0,0,0,.08);color:var(--ink); }
+    .section-h2 { font-size:clamp(2rem,5.5vw,4rem);font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:1rem;color:var(--ink); }
+    .section-sub { font-size:1rem;color:var(--ink2);max-width:400px;line-height:1.65;margin-bottom:3.5rem;font-weight:500; }
+
+    /* How */
+    #how { background:var(--white); }
+    .steps { display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem; }
+    .step { border-radius:var(--r);padding:2rem;transition:transform .2s; }
+    .step:hover { transform:translateY(-4px); }
+    .step:nth-child(1){background:var(--green-l);}
+    .step:nth-child(2){background:#fff9e0;}
+    .step:nth-child(3){background:#f3ecff;}
+    .step-num { font-size:3.5rem;font-weight:900;opacity:.15;line-height:1;letter-spacing:-.05em;margin-bottom:.5rem;color:var(--ink); }
+    .step-emoji { font-size:2.2rem;margin-bottom:1rem; }
+    .step-title { font-size:1.15rem;font-weight:800;margin-bottom:.5rem;color:var(--ink); }
+    .step-text  { font-size:.875rem;color:var(--ink2);line-height:1.65; }
+
+    /* Features */
+    #features { background:var(--bg); }
+    .feat-bento { display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem; }
+    @media(max-width:900px){.feat-bento{grid-template-columns:1fr 1fr;}}
+    @media(max-width:580px){.feat-bento{grid-template-columns:1fr;}}
+    .feat { background:var(--white);border-radius:var(--r);padding:2rem;transition:transform .2s,box-shadow .2s; }
+    .feat:hover { transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.07); }
+    .feat.wide { grid-column:span 2; }
+    @media(max-width:580px){.feat.wide{grid-column:span 1;}}
+    .feat-icon { font-size:2.2rem;margin-bottom:1.25rem;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px; }
+    .feat-icon.g{background:var(--green-l);} .feat-icon.y{background:#fff9e0;} .feat-icon.p{background:#f3ecff;} .feat-icon.b{background:#e8f0ff;} .feat-icon.c{background:#ffe8e8;}
+    .feat-title { font-size:1.1rem;font-weight:800;margin-bottom:.5rem;color:var(--ink); }
+    .feat-text  { font-size:.875rem;color:var(--ink2);line-height:1.65; }
+    .feat-big-content { display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem; }
+    @media(max-width:580px){.feat-big-content{flex-direction:column;}}
+    .feat-map-vis { flex-shrink:0;width:120px;height:120px;border-radius:16px;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden; }
+    .ring { position:absolute;border-radius:50%;border:1.5px solid rgba(0,217,126,.35);animation:ringPulse 2s ease-out infinite; }
+    .ring:nth-child(2){animation-delay:.7s;} .ring:nth-child(3){animation-delay:1.4s;}
+    @keyframes ringPulse { 0%{width:24px;height:24px;opacity:.9}100%{width:110px;height:110px;opacity:0} }
+
+    /* Categories */
+    #categories { background:var(--yellow); }
+    .cat-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.75rem;margin-top:3rem; }
+    .cat-card { background:var(--white);border-radius:18px;padding:1.5rem 1rem;text-align:center;transition:transform .2s,box-shadow .2s;cursor:default; }
+    .cat-card:hover { transform:translateY(-4px) scale(1.03);box-shadow:0 12px 30px rgba(0,0,0,.1); }
+    .cat-emoji { font-size:2rem;margin-bottom:.5rem;display:block; }
+    .cat-name  { font-size:.8rem;font-weight:800;color:var(--ink); }
+
+    /* Download */
+    #download { background:var(--ink);padding:7rem 1.5rem;text-align:center;position:relative;overflow:hidden; }
+    #download::before { content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,217,126,.12) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none; }
+    .dl-inner { position:relative;z-index:1;max-width:600px;margin:0 auto; }
+    .dl-tag { display:inline-block;padding:.35rem .9rem;background:rgba(0,217,126,.15);color:var(--green);border-radius:100px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem; }
+    .dl-h2 { font-size:clamp(2.5rem,7vw,5rem);font-weight:900;letter-spacing:-.05em;line-height:.95;color:var(--white);margin-bottom:1.25rem; }
+    .dl-h2 span { color:var(--green); }
+    .dl-sub { font-size:1rem;color:rgba(255,255,255,.5);line-height:1.65;margin-bottom:2.5rem;font-weight:500; }
+    .app-btn { display:inline-flex;align-items:center;gap:.85rem;padding:1.1rem 2.25rem;background:var(--white);color:var(--ink);border-radius:18px;text-decoration:none;font-weight:800;transition:transform .2s;margin-bottom:1rem; }
+    .app-btn:hover { transform:scale(1.04); }
+    .app-btn svg { width:28px;height:28px;flex-shrink:0; }
+    .app-btn-text .small { font-size:.65rem;font-weight:500;display:block;color:var(--ink2); }
+    .app-btn-text .big   { font-size:1.1rem;font-weight:900;color:var(--ink); }
+    .android-pill { display:inline-block;padding:.45rem 1.25rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:100px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.5); }
+    .dl-contact { margin-top:3rem;font-size:.85rem;color:rgba(255,255,255,.35); }
+    .dl-contact a { color:var(--green);text-decoration:none; }
+
+    /* Footer */
+    footer { background:var(--ink);padding:3rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;border-top:1px solid rgba(255,255,255,.06); }
+    .footer-logo { font-size:1.1rem;font-weight:900;color:var(--white);letter-spacing:-.04em;display:flex;align-items:center;gap:.5rem; }
+    .footer-logo img { width:28px;height:28px;border-radius:8px;object-fit:contain;background:var(--green);padding:2px; }
+    .footer-links { display:flex;gap:1.5rem;flex-wrap:wrap;list-style:none; }
+    .footer-links a { color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;font-weight:500;transition:color .2s; }
+    .footer-links a:hover { color:var(--white); }
+    .footer-copy { width:100%;font-size:.75rem;color:rgba(255,255,255,.25);margin-top:.25rem; }
+
+    /* Reveal */
+    .reveal { opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1); }
+    .reveal.v { opacity:1;transform:none; }
+    .d1{transition-delay:.1s;} .d2{transition-delay:.2s;} .d3{transition-delay:.3s;}
+    .d4{transition-delay:.4s;} .d5{transition-delay:.5s;} .d6{transition-delay:.6s;} .d7{transition-delay:.7s;}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+  </style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash">
+  <div class="splash-logo-wrap">
+    <img src="logo.jpg" alt="Freepin" class="splash-img">
+    <div class="splash-word">Freepin</div>
+    <p class="splash-tagline">Free items near you</p>
+  </div>
+  <div class="splash-bar" id="sp"></div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.jpg" alt="Freepin">
+    <span>Freepin</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="index.html#how">How it works</a></li>
+    <li><a href="index.html#download">Download</a></li>
+    <li><a href="privacy.html" class="nav-legal">Privacy</a></li>
+    <li><a href="terms.html" class="nav-legal">Terms</a></li>
+  </ul>
+  <a href="index.html#download" class="nav-cta">Get the App</a>
+  <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mob">
+  <a href="index.html">Home</a>
+  <a href="index.html#how">How it works</a>
+  <a href="index.html#download">Download</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Use</a>
+  <a href="index.html#download" class="mob-cta">Get the App →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div style="margin-bottom:1.5rem" class="reveal">
+      <img src="logo.jpg" alt="Freepin" style="width:80px;height:80px;border-radius:20px;object-fit:contain;background:rgba(255,255,255,0.35);padding:8px;box-shadow:0 8px 30px rgba(0,0,0,0.12)">
+    </div>
+    <div class="hero-eyebrow reveal d1"><span class="live-dot"></span> Now live in Denmark</div>
+    <h1 class="hero-h1 reveal d2">
+      Give<br>
+      <span class="hollow">free.</span><br>
+      Find free.
+    </h1>
+    <p class="hero-desc reveal d3">Freepin connects neighbours — people who have things to give away and people who need them. No money. No fuss. Just stuff finding new homes.</p>
+    <div class="hero-actions reveal d4">
+      <a href="#download" class="btn-dark">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.29.07 2.18.74 2.93.75.95-.22 2.04-.95 3.45-.81 1.67.17 2.93.96 3.72 2.43-3.17 1.91-2.48 5.85.47 7.14-.68 1.52-1.58 2.97-2.57 3.37zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download for iOS
+      </a>
+      <a href="#how" class="btn-outline">See how it works →</a>
+    </div>
+    <div class="hero-pills reveal d5">
+      <span class="pill">✅ 100% Free</span>
+      <span class="pill">📍 Location-based</span>
+      <span class="pill">🇩🇰 Made in Denmark</span>
+      <span class="pill">0 kr fees</span>
+    </div>
+  </div>
+  <div class="hero-float reveal d4">
+    <p class="float-label">Nearby items</p>
+    <div class="item-row"><div class="item-thumb g">🪑</div><div><div class="item-name">Oak Chair</div><div class="item-loc">📍 0.3 km · Køge</div></div><span class="item-free">FREE</span></div>
+    <div class="item-row"><div class="item-thumb y">📚</div><div><div class="item-name">Book bundle</div><div class="item-loc">📍 0.7 km · Køge</div></div><span class="item-free">FREE</span></div>
+    <div class="item-row"><div class="item-thumb p">👕</div><div><div class="item-name">Winter jacket</div><div class="item-loc">📍 1.2 km · Roskilde</div></div><span class="item-free">FREE</span></div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mq"></div>
+</div>
+
+<!-- HOW -->
+<section id="how" class="section">
+  <div class="section-wrap" style="background:var(--white);padding:4rem;border-radius:32px">
+    <div class="section-tag reveal">How it works</div>
+    <h2 class="section-h2 reveal d1">Three steps.<br>That's it.</h2>
+    <p class="section-sub reveal d2">No money changes hands. No complicated setup. Just people helping people.</p>
+    <div class="steps">
+      <div class="step reveal d1"><div class="step-num">01</div><div class="step-emoji">📸</div><div class="step-title">Post your item</div><p class="step-text">Snap a photo of something you no longer need. Add a short description and your area. Takes 60 seconds.</p></div>
+      <div class="step reveal d2"><div class="step-num">02</div><div class="step-emoji">💬</div><div class="step-title">Someone messages you</div><p class="step-text">Interested people reach out in the app. Chat, agree on a time — no phone number needed unless you want to share it.</p></div>
+      <div class="step reveal d3"><div class="step-num">03</div><div class="step-emoji">🤝</div><div class="step-title">Hand it over</div><p class="step-text">They come to you. Your old sofa finds a new home. You clear space. The planet wins. Everyone's happy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section" style="background:var(--bg)">
+  <div class="section-wrap">
+    <div class="section-tag reveal">Features</div>
+    <h2 class="section-h2 reveal d1">Everything you need.<br>Nothing you don't.</h2>
+    <div class="feat-bento">
+      <div class="feat wide reveal d1">
+        <div class="feat-big-content">
+          <div><div class="feat-icon g">📍</div><div class="feat-title" style="margin-top:1rem">Items near you, always</div><p class="feat-text">The feed groups items by category and shows distance. Search any city across Denmark — nationwide from day one.</p></div>
+          <div class="feat-map-vis"><div class="ring"></div><div class="ring"></div><div class="ring"></div><span style="position:relative;z-index:1;font-size:2.5rem">📍</span></div>
+        </div>
+      </div>
+      <div class="feat reveal d2"><div class="feat-icon y">💬</div><div class="feat-title">In-app messaging</div><p class="feat-text">Chat with the poster directly. Your phone number stays private — share it only if you choose to.</p></div>
+      <div class="feat reveal d3"><div class="feat-icon p">❤️</div><div class="feat-title">Save for later</div><p class="feat-text">Heart items you're interested in. Find them again in your Saved tab anytime.</p></div>
+      <div class="feat reveal d1"><div class="feat-icon b">🔔</div><div class="feat-title">Instant notifications</div><p class="feat-text">Get notified the moment someone messages you. Never miss a pickup.</p></div>
+      <div class="feat reveal d2"><div class="feat-icon g">⭐</div><div class="feat-title">User ratings</div><p class="feat-text">After a pickup, rate each other. Builds trust and helps everyone know who's reliable.</p></div>
+      <div class="feat reveal d3"><div class="feat-icon c">🔒</div><div class="feat-title">Privacy controls</div><p class="feat-text">Choose whether to show your phone number. Keep hidden for in-app chat only, or share for SMS and WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="section" style="background:var(--yellow)">
+  <div class="section-wrap">
+    <div class="section-tag dark reveal">What's on Freepin</div>
+    <h2 class="section-h2 reveal d1">Everything.<br>For free.</h2>
+    <p class="section-sub reveal d2">From furniture to fashion — if it's legal, you can give it away.</p>
+    <div class="cat-grid">
+      <div class="cat-card reveal d1"><span class="cat-emoji">🪑</span><span class="cat-name">Furniture</span></div>
+      <div class="cat-card reveal d2"><span class="cat-emoji">👕</span><span class="cat-name">Clothes</span></div>
+      <div class="cat-card reveal d3"><span class="cat-emoji">📚</span><span class="cat-name">Books</span></div>
+      <div class="cat-card reveal d4"><span class="cat-emoji">🍳</span><span class="cat-name">Kitchen</span></div>
+      <div class="cat-card reveal d5"><span class="cat-emoji">💻</span><span class="cat-name">Electronics</span></div>
+      <div class="cat-card reveal d6"><span class="cat-emoji">🧸</span><span class="cat-name">Toys</span></div>
+      <div class="cat-card reveal d7"><span class="cat-emoji">📦</span><span class="cat-name">Other</span></div>
+      <div class="cat-card reveal d1"><span class="cat-emoji">🎨</span><span class="cat-name">Art</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download">
+  <div class="dl-inner">
+    <div class="dl-tag reveal">Get the app</div>
+    <h2 class="dl-h2 reveal d1">Start giving.<br><span>Start finding.</span></h2>
+    <p class="dl-sub reveal d2">Free to download. Free to use. No subscriptions, no ads, no hidden fees.</p>
+    <div class="reveal d3">
+      <a href="https://apps.apple.com" class="app-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.29.07 2.18.74 2.93.75.95-.22 2.04-.95 3.45-.81 1.67.17 2.93.96 3.72 2.43-3.17 1.91-2.48 5.85.47 7.14-.68 1.52-1.58 2.97-2.57 3.37zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <div class="app-btn-text"><span class="small">Download on the</span><span class="big">App Store</span></div>
+      </a>
+    </div>
+    <div class="reveal d4"><span class="android-pill">🤖 Android coming soon</span></div>
+    <div class="dl-contact reveal d5">Questions? <a href="mailto:support@chmays.app">support@chmays.app</a></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo"><img src="logo.jpg" alt=""><span>Freepin</span></div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#download">Download</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="terms.html">Terms of Use</a></li>
+    <li><a href="mailto:support@chmays.app">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Freepin · chmays.app · Made in Denmark 🇩🇰</p>
+</footer>
+
+<script>
+  // Splash
+  const sp = document.getElementById('sp');
+  requestAnimationFrame(() => { sp.style.width = '100%'; });
+  setTimeout(() => { document.getElementById('splash').classList.add('out'); setTimeout(() => document.getElementById('splash').remove(), 700); }, 2100);
+  // Hamburger
+  const ham = document.getElementById('ham'), mob = document.getElementById('mob');
+  let open = false;
+  const toggle = v => { open=v; ham.classList.toggle('open',v); mob.classList.toggle('open',v); document.body.style.overflow=v?'hidden':''; };
+  ham.addEventListener('click', () => toggle(!open));
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  // Marquee
+  const words = ['Furniture','Clothes','Books','Kitchen','Electronics','Toys','Free pickup','Give & Receive','Denmark','No fees','100% Free','Community'];
+  const mq = document.getElementById('mq');
+  const html = words.map(w => `<span class="marquee-item"><span class="marquee-dot">●</span>${w}</span>`).join('');
+  mq.innerHTML = html + html;
+  // Reveal
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target);} }); }, {threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

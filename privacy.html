@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Freepin</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{--green:#00d97e;--green-l:#e6fff4;--green-d:#00a860;--ink:#0d0d0d;--ink2:#555;--bg:#f7f6f2;--white:#ffffff;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--white);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.5rem;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1.5px solid rgba(13,13,13,.07);}
+    .nav-logo{font-size:1.3rem;font-weight:900;letter-spacing:-.04em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.4rem;}
+    .nav-logo img{width:36px;height:36px;border-radius:10px;object-fit:contain;background:var(--green);padding:3px;}
+    .nav-links{display:flex;align-items:center;gap:1.5rem;list-style:none;}
+    .nav-links a{color:var(--ink2);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s;}
+    .nav-links a:hover{color:var(--ink);}
+    .nav-links a.active{color:var(--ink);font-weight:700;}
+    .nav-legal{padding:.3rem .85rem;border:1.5px solid rgba(13,13,13,.18);border-radius:100px;font-size:.8rem!important;}
+    .nav-legal:hover{border-color:var(--ink)!important;background:rgba(13,13,13,.05);}
+    .nav-legal.active{background:var(--ink)!important;color:var(--white)!important;border-color:var(--ink)!important;}
+    .nav-cta{padding:.55rem 1.2rem;background:var(--ink);color:var(--white);border-radius:100px;font-size:.875rem;font-weight:700;text-decoration:none;transition:background .2s;}
+    .nav-cta:hover{background:#333;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;transition:all .3s ease;}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:var(--green);flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transform:translateX(100%);transition:transform .45s cubic-bezier(.76,0,.24,1);}
+    .mobile-menu.open{transform:translateX(0);}
+    .mobile-menu a{font-size:2.5rem;font-weight:900;color:var(--ink);text-decoration:none;letter-spacing:-.04em;}
+    .mobile-menu a:hover{opacity:.6;}
+    .mobile-menu .mob-cta{margin-top:.5rem;padding:1rem 2.5rem;background:var(--ink);color:var(--white);border-radius:100px;font-size:1rem;font-weight:800;}
+    @media(max-width:767px){.nav-links,nav>.nav-cta{display:none;}.hamburger{display:flex;}.mobile-menu{display:flex;}}
+
+    /* Page */
+    .page{min-height:100svh;padding:8rem 1.5rem 6rem;}
+    .wrap{max-width:720px;margin:0 auto;}
+    .tag{display:inline-block;padding:.35rem .9rem;background:var(--green-l);color:var(--green-d);border-radius:100px;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.25rem;}
+    h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:900;letter-spacing:-.05em;line-height:.95;color:var(--ink);margin-bottom:.75rem;}
+    .meta{font-size:.8rem;color:var(--ink2);margin-bottom:3rem;padding-bottom:2rem;border-bottom:1.5px solid rgba(13,13,13,.08);}
+    .meta a{color:var(--green-d);}
+    h2{font-size:.8rem;font-weight:800;color:var(--green-d);margin:2.5rem 0 .6rem;text-transform:uppercase;letter-spacing:.1em;}
+    p{font-size:.925rem;color:var(--ink2);line-height:1.85;margin-bottom:.75rem;}
+    ul{list-style:none;margin:.5rem 0 1rem;}
+    ul li{font-size:.925rem;color:var(--ink2);line-height:1.85;padding-left:1.4rem;position:relative;margin-bottom:.2rem;}
+    ul li::before{content:'→';position:absolute;left:0;color:var(--green-d);font-weight:700;}
+    a{color:var(--green-d);}
+    strong{color:var(--ink);}
+
+    /* Footer */
+    footer{background:var(--ink);padding:3rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;}
+    .footer-logo{font-size:1.1rem;font-weight:900;color:var(--white);letter-spacing:-.04em;display:flex;align-items:center;gap:.5rem;}
+    .footer-logo img{width:28px;height:28px;border-radius:8px;object-fit:contain;background:var(--green);padding:2px;}
+    .footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;list-style:none;}
+    .footer-links a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;font-weight:500;transition:color .2s;}
+    .footer-links a:hover{color:var(--white);}
+    .footer-copy{width:100%;font-size:.75rem;color:rgba(255,255,255,.25);margin-top:.25rem;}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.jpg" alt="Freepin">
+    <span>Freepin</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#how">How it works</a></li>
+    <li><a href="index.html#download">Download</a></li>
+    <li><a href="privacy.html" class="nav-legal active">Privacy</a></li>
+    <li><a href="terms.html" class="nav-legal">Terms</a></li>
+  </ul>
+  <a href="index.html#download" class="nav-cta">Get the App</a>
+  <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mob">
+  <a href="index.html">Home</a>
+  <a href="index.html#how">How it works</a>
+  <a href="index.html#download">Download</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Use</a>
+  <a href="index.html#download" class="mob-cta">Get the App →</a>
+</div>
+
+<div class="page">
+  <div class="wrap">
+    <div class="tag">Legal</div>
+    <h1>Privacy<br>Policy</h1>
+    <p class="meta">Last updated: August 2026 &nbsp;·&nbsp; Operator: chmays.app &nbsp;·&nbsp; <a href="mailto:support@chmays.app">support@chmays.app</a></p>
+
+    <h2>1. Introduction</h2>
+    <p>This Privacy Policy explains how Freepin ("we", "us", "our") collects, uses, stores and protects your personal data when you use our app and services. We operate in accordance with the General Data Protection Regulation (GDPR). The data controller is chmays.app.</p>
+
+    <h2>2. Information We Collect</h2>
+    <p>Information you provide:</p>
+    <ul>
+      <li>Name and phone number when creating an account</li>
+      <li>Photos you upload of items</li>
+      <li>Descriptions and details in your listings</li>
+      <li>Messages you send to other users</li>
+      <li>Ratings you submit</li>
+    </ul>
+    <p>Information collected automatically:</p>
+    <ul>
+      <li>Your approximate GPS location (only while the app is active, to show nearby items)</li>
+      <li>Device token for push notifications (only if you allow it)</li>
+      <li>Timestamps for content creation and modification</li>
+    </ul>
+    <p>We do <strong>not</strong> collect payment details, email addresses, precise home addresses, or behavioural data for marketing.</p>
+
+    <h2>3. Purpose and Legal Basis</h2>
+    <ul>
+      <li>Contract performance (GDPR Art. 6(1)(b)): Operating the platform, creating listings, delivering messages</li>
+      <li>Legitimate interest (GDPR Art. 6(1)(f)): Security, abuse prevention, content moderation</li>
+      <li>Consent (GDPR Art. 6(1)(a)): Push notifications and showing your phone number to other users</li>
+    </ul>
+
+    <h2>4. Sharing of Information</h2>
+    <p>We <strong>never</strong> share your data with advertisers, data brokers, or any third party for payment. We share only with:</p>
+    <ul>
+      <li>Cloudflare Inc. (USA): Server infrastructure, databases and image storage — certified under EU-US Data Privacy Framework</li>
+      <li>Apple Inc.: Push notifications via Apple Push Notification Service (APNs)</li>
+      <li>Public authorities: Only when required by law or court order</li>
+    </ul>
+    <p>Other users can see your name, your listings, and your phone number <strong>only</strong> if you actively choose to show it in privacy settings.</p>
+
+    <h2>5. Data Retention and Deletion</h2>
+    <ul>
+      <li>Account information: Retained while your account is active</li>
+      <li>Listings: Automatically deleted after 14 days or when marked as taken</li>
+      <li>Messages: Retained until you or the other party deletes the conversation</li>
+      <li>Ratings: Retained on your profile while your account exists</li>
+      <li>Push tokens: Deleted on logout or uninstall</li>
+    </ul>
+    <p>To delete your account, email <a href="mailto:support@chmays.app">support@chmays.app</a> with subject "Delete my account". We will delete all your data within 30 days.</p>
+
+    <h2>6. Your Rights (GDPR)</h2>
+    <ul>
+      <li>Access: Request a copy of the data we hold about you</li>
+      <li>Rectification: Correct inaccurate data directly in the app or by email</li>
+      <li>Erasure ("right to be forgotten"): Request deletion of your account and all data</li>
+      <li>Restriction: Request we limit processing of your data</li>
+      <li>Data portability: Receive your data in a machine-readable format</li>
+      <li>Objection: Object to processing based on legitimate interest</li>
+      <li>Withdrawal of consent: At any time, without affecting the lawfulness of prior processing</li>
+    </ul>
+    <p>To exercise your rights: <a href="mailto:support@chmays.app">support@chmays.app</a> — we respond within 30 days.</p>
+    <p>You also have the right to lodge a complaint with your national data protection authority (Denmark: <a href="https://www.datatilsynet.dk" target="_blank">datatilsynet.dk</a>).</p>
+
+    <h2>7. Security</h2>
+    <ul>
+      <li>HTTPS encryption for all data transmission</li>
+      <li>Encrypted tokens for authentication</li>
+      <li>Access controls — only you can access your private messages</li>
+      <li>Regular security updates to infrastructure</li>
+    </ul>
+
+    <h2>8. Children</h2>
+    <p>Freepin is not intended for children under 13. We do not knowingly collect data from children under 13. Contact us immediately if you believe a child has created an account.</p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>We may update this policy. Material changes will be communicated via push notification or in-app notice. Continued use after notice constitutes acceptance.</p>
+
+    <h2>10. Contact</h2>
+    <p>chmays.app &nbsp;·&nbsp; <a href="mailto:support@chmays.app">support@chmays.app</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo"><img src="logo.jpg" alt=""><span>Freepin</span></div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#download">Download</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="terms.html">Terms of Use</a></li>
+    <li><a href="mailto:support@chmays.app">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Freepin · chmays.app · Made in Denmark 🇩🇰</p>
+</footer>
+
+<script>
+  const ham = document.getElementById('ham'), mob = document.getElementById('mob');
+  let open = false;
+  const toggle = v => { open=v; ham.classList.toggle('open',v); mob.classList.toggle('open',v); document.body.style.overflow=v?'hidden':''; };
+  ham.addEventListener('click', () => toggle(!open));
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+</script>
+</body>
+</html>
